@@ -1,101 +1,77 @@
-# Chronic Illness Tracker Web App
+# Chronic Illness Tracker
 
-## Overview
+A Flask web application that helps users track chronic illness symptoms, treatments, and possible environmental triggers over time. The project focuses on personal health logging, trend visibility, and a simple dashboard experience for understanding symptom patterns.
 
-This web application helps patients with chronic autoimmune and invisible illnesses improve their symptoms by tracking their symptom severity, treatments, and potential environmental triggers. The app allows users to record daily symptoms, treatments, and environmental factors, and provides visualizations to help them understand and manage their health better.
+## Highlights
 
-## Features
+- Secure user registration and login
+- Daily symptom tracking with severity levels and notes
+- Treatment and trigger logging
+- Dashboard visualizations for spotting trends
+- Profile management for user-specific data
+- Modular Flask structure with templates, static assets, routes, and database models
 
-- **User Authentication**: Register and log in to manage your personal data.
-- **Symptom Tracking**: Log and track symptoms, their severity, and potential triggers.
-- **Data Visualization**: View trends and summaries of your symptoms, treatments, and triggers using interactive charts.
-- **Profile Management**: Update your profile information and manage your account details.
+## Tech Stack
 
-## Installation
+- Python
+- Flask
+- Flask-SQLAlchemy
+- SQLite
+- Bootstrap
+- Chart.js
 
-1. Clone the repository:
+## Getting Started
 
-    ```sh
-    git clone https://github.com/johnnys3/chronic-illness-tracker.git
-    ```
+### Prerequisites
 
-2. Navigate to the project directory:
+- Python 3.8 or newer
+- pip
+- virtualenv recommended
 
-    ```sh
-    cd chronic-illness-tracker
-    ```
+### Installation
 
-3. Create a virtual environment and activate it:
+```bash
+git clone https://github.com/johnnnys3/CIT.git
+cd CIT
+python -m venv venv
+source venv/bin/activate   # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+```
 
-    ```sh
-    python -m venv venv
-    source venv/bin/activate  # On Windows use `venv\Scripts\activate`
-    ```
+### Run the App
 
-4. Install the required dependencies:
+```bash
+flask run
+```
 
-    ```sh
-    pip install -r requirements.txt
-    ```
-
-5. Set up the database:
-
-    ```sh
-    flask db upgrade
-    ```
-
-6. Run the application:
-
-    ```sh
-    flask run
-    ```
-
-7. Open your browser and go to `http://127.0.0.1:5000` to access the app.
-
-## Usage
-
-- **Register**: Create a new account by providing your username, email, and password.
-- **Login**: Access your account with your email and password.
-- **Track Symptoms**: Use the form to log your symptoms, severity, date, and potential triggers.
-- **View Symptoms**: Check your symptom list and dashboard to see your symptom history and visualizations.
-- **Update Profile**: Manage your account details and update your information as needed.
+Then open `http://127.0.0.1:5000` in your browser.
 
 ## Project Structure
 
-- `app/`: Contains the application code.
-  - `__init__.py`: Initializes the Flask app and database.
-  - `models.py`: Defines the database models.
-  - `routes.py`: Contains the route handlers.
-  - `templates/`: HTML templates for rendering views.
-    - `base.html`: Base template with common layout.
-    - `index.html`: Home page.
-    - `symptoms.html`: Page for viewing symptoms.
-    - `symptom_form.html`: Form for adding or editing symptoms.
-    - `register.html`: User registration page.
-    - `login.html`: User login page.
-    - `profile.html`: User profile page.
-  - `static/`: Static files (CSS, JavaScript).
-    - `css/`: Stylesheets.
-    - `js/`: JavaScript files.
-    - `bootstrap/`: Bootstrap CSS and JS files.
-  - `config.py`: Configuration settings for the app.
-  - `database.db`: SQLite database file.
-  - `README.md`: Project documentation.
+```text
+.
+├── app/                 # Main Flask application package
+│   ├── __init__.py      # App and database initialization
+│   ├── models.py        # Database models
+│   ├── routes.py        # Route handlers
+│   ├── templates/       # HTML templates
+│   └── static/          # CSS, JavaScript, and assets
+├── config.py            # Application configuration
+├── requirements.txt     # Python dependencies
+└── README.md
+```
 
-## Contributing
+## Usage
 
-1. Fork the repository.
-2. Create a new branch for your feature or bug fix.
-3. Commit your changes and push to your branch.
-4. Create a pull request with a description of your changes.
+1. Create an account or log in.
+2. Record symptoms, severity, treatments, and possible triggers.
+3. Review dashboard charts to identify patterns.
+4. Update profile details as needed.
+
+## Portfolio Notes
+
+This project demonstrates backend routing, authentication flow design, relational data modeling, template-based UI development, and data visualization in a healthcare-focused use case.
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Acknowledgements
-
-- Flask documentation and community
-- Bootstrap for styling
-- Chart.js for data visualization
-
+This project is available for educational and portfolio purposes.
