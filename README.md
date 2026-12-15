@@ -2,7 +2,6 @@
 
 ![Flask](https://img.shields.io/badge/Flask-000000?logo=flask&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
-![License](https://img.shields.io/badge/license-unspecified-lightgrey)
 
 A Flask web application that helps users track chronic illness symptoms, treatments, and possible environmental triggers over time. The project focuses on personal health logging, trend visibility, and a simple dashboard experience for understanding symptom patterns.
 
@@ -86,7 +85,3 @@ user cannot modify another user's data). CI runs the same checks on every push a
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the branching, commit and PR workflow.
-
-## License
-
-No license specified.
