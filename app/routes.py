@@ -88,7 +88,7 @@ def symptoms():
 
         if not date or not severity:
             error = "Date and severity are required."
-            return render_template('symptom_form.html', error=error)
+            return render_template('symptoms_forms.html', error=error)
 
         new_symptom = Symptom(date=date, severity=severity, treatment=treatment, dose=dose, trigger=trigger, user_id=current_user.id)
         db.session.add(new_symptom)
@@ -96,7 +96,7 @@ def symptoms():
         flash('Symptom added successfully!')
         return redirect(url_for('main.index'))
 
-    return render_template('symptom_form.html')
+    return render_template('symptoms_forms.html')
 
 
 @main.route('/symptoms/list')
@@ -110,7 +110,7 @@ def symptom_list():
 @main.route('/symptoms/edit/<int:id>', methods=['GET', 'POST'])
 @login_required
 def edit_symptom(id):
-    symptom = Symptom.query.get_or_404(id)
+    symptom = Symptom.query.filter_by(id=id, user_id=current_user.id).first_or_404()
     if request.method == 'POST':
         symptom.date = request.form['date']
         symptom.severity = request.form['severity']
@@ -121,13 +121,13 @@ def edit_symptom(id):
         flash('Symptom updated successfully!')
         return redirect(url_for('main.symptom_list'))
 
-    return render_template('edit_symptom.html', symptom=symptom)
+    return render_template('edit_symptoms.html', symptom=symptom)
 
 
 @main.route('/symptoms/delete/<int:id>', methods=['POST'])
 @login_required
 def delete_symptom(id):
-    symptom = Symptom.query.get_or_404(id)
+    symptom = Symptom.query.filter_by(id=id, user_id=current_user.id).first_or_404()
     db.session.delete(symptom)
     db.session.commit()
     flash('Symptom deleted successfully!')
